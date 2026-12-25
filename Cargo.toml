@@ -1,0 +1,24 @@
+[package]
+name = "gorev"
+version = "0.2.0"
+edition = "2024"
+description = "Ultra-lightweight Linux task manager and system monitor written in pure Rust (~12.7 MB RSS, <1% idle CPU)"
+license = "MIT"
+repository = "https://github.com/tariktanta4-boop/gorev"
+homepage = "https://github.com/tariktanta4-boop/gorev"
+keywords = ["linux", "wayland", "task-manager", "system-monitor", "rust"]
+categories = ["os::linux-apis", "gui"]
+
+[dependencies]
+ab_glyph = "0.2.33"
+libc = "0.2.192"
+softbuffer = { version = "0.4.8", default-features = false, features = ["wayland", "wayland-dlopen", "x11", "x11-dlopen"] }
+tiny-skia = "0.11.4"
+winit = { version = "0.30.13", default-features = false, features = ["rwh_06", "wayland", "wayland-dlopen", "wayland-csd-adwaita", "x11"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"

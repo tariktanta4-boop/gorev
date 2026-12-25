@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Görev
+GenericName=Task Manager
+Comment=Ultra-lightweight Rust task manager and system monitor
+Exec=gorev
+Icon=gorev
+Terminal=false
+StartupNotify=false
+StartupWMClass=gorev
+Categories=System;Monitor;
